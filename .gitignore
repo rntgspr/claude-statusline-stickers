@@ -13,3 +13,5 @@ dist/
 # (URLs live in each theme.json) — not redistributed here. A "bring-your-own"
 # theme whose sprites have no url must un-ignore its PNGs.
 claude_statusline_stickers/themes/*/*.png
+# Cumaru local cache (context vectors); comment out the next line to version it.
+.cumaru/.cache/
