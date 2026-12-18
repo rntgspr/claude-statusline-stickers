@@ -8,7 +8,13 @@
       "url": "https://assets.stickpng.com/images/58c7ee7be665570916c653d9.png",
       "agentNames": [
         "megared"
-      ]
+      ],
+      "crop": {
+        "x": 8,
+        "y": 9,
+        "width": 373,
+        "height": 1020
+      }
     },
     {
       "name": "megablue",
@@ -16,7 +22,13 @@
       "url": "https://assets.stickpng.com/images/58c7ee73e665570916c653d8.png",
       "agentNames": [
         "megablue"
-      ]
+      ],
+      "crop": {
+        "x": 13,
+        "y": 7,
+        "width": 430,
+        "height": 928
+      }
     },
     {
       "name": "megablack",
@@ -24,7 +36,13 @@
       "url": "https://assets.stickpng.com/images/58c7ee52e665570916c653d4.png",
       "agentNames": [
         "megablack"
-      ]
+      ],
+      "crop": {
+        "x": 0,
+        "y": 28,
+        "width": 1242,
+        "height": 2714
+      }
     },
     {
       "name": "megapink",
@@ -32,7 +50,13 @@
       "url": "https://assets.stickpng.com/images/58c7ee62e665570916c653d6.png",
       "agentNames": [
         "megapink"
-      ]
+      ],
+      "crop": {
+        "x": 19,
+        "y": 8,
+        "width": 325,
+        "height": 945
+      }
     },
     {
       "name": "megagreen",
@@ -40,7 +64,13 @@
       "url": "https://assets.stickpng.com/images/58c7ee5be665570916c653d5.png",
       "agentNames": [
         "megagreen"
-      ]
+      ],
+      "crop": {
+        "x": 12,
+        "y": 6,
+        "width": 330,
+        "height": 931
+      }
     },
     {
       "name": "megayellow",
@@ -48,7 +78,13 @@
       "url": "https://assets.stickpng.com/images/58c7ee6be665570916c653d7.png",
       "agentNames": [
         "megayellow"
-      ]
+      ],
+      "crop": {
+        "x": 3,
+        "y": 3,
+        "width": 124,
+        "height": 331
+      }
     },
     {
       "name": "rangers5",
@@ -56,7 +92,13 @@
       "url": "https://assets.stickpng.com/images/580b57fbd9996e24bc43c055.png",
       "agentNames": [
         "rangers5"
-      ]
+      ],
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 301,
+        "height": 291
+      }
     },
     {
       "name": "rangers6",
@@ -64,7 +106,13 @@
       "url": "https://assets.stickpng.com/images/580b57fbd9996e24bc43c05a.png",
       "agentNames": [
         "rangers6"
-      ]
+      ],
+      "crop": {
+        "x": 7,
+        "y": 10,
+        "width": 308,
+        "height": 220
+      }
     }
   ]
 }

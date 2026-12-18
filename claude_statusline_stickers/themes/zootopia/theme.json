@@ -8,7 +8,13 @@
       "url": "https://assets.stickpng.com/images/5c52bab4bb7e2a029589d287.png",
       "agentNames": [
         "judy"
-      ]
+      ],
+      "crop": {
+        "x": 0,
+        "y": 4,
+        "width": 272,
+        "height": 544
+      }
     },
     {
       "name": "nick",
@@ -16,7 +22,13 @@
       "url": "https://assets.stickpng.com/images/5c52bb7cbb7e2a029589d29f.png",
       "agentNames": [
         "nick"
-      ]
+      ],
+      "crop": {
+        "x": 268,
+        "y": 58,
+        "width": 110,
+        "height": 248
+      }
     },
     {
       "name": "bogo",
@@ -24,7 +36,13 @@
       "url": "https://assets.stickpng.com/images/5c52baddbb7e2a029589d28d.png",
       "agentNames": [
         "bogo"
-      ]
+      ],
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 233,
+        "height": 308
+      }
     },
     {
       "name": "clawhauser",
@@ -32,7 +50,13 @@
       "url": "https://assets.stickpng.com/images/5c52bac9bb7e2a029589d28a.png",
       "agentNames": [
         "clawhauser"
-      ]
+      ],
+      "crop": {
+        "x": 6,
+        "y": 9,
+        "width": 813,
+        "height": 935
+      }
     },
     {
       "name": "bellwether",
@@ -40,7 +64,13 @@
       "url": "https://assets.stickpng.com/images/5c52baf1bb7e2a029589d28f.png",
       "agentNames": [
         "bellwether"
-      ]
+      ],
+      "crop": {
+        "x": 23,
+        "y": 28,
+        "width": 1780,
+        "height": 2461
+      }
     },
     {
       "name": "doug",
@@ -48,7 +78,13 @@
       "url": "https://assets.stickpng.com/images/5c52bb02bb7e2a029589d291.png",
       "agentNames": [
         "doug"
-      ]
+      ],
+      "crop": {
+        "x": 33,
+        "y": 3,
+        "width": 692,
+        "height": 768
+      }
     },
     {
       "name": "finnick",
@@ -56,7 +92,13 @@
       "url": "https://assets.stickpng.com/images/5c52bb0abb7e2a029589d292.png",
       "agentNames": [
         "finnick"
-      ]
+      ],
+      "crop": {
+        "x": 4,
+        "y": 5,
+        "width": 185,
+        "height": 246
+      }
     },
     {
       "name": "flash",
@@ -64,7 +106,13 @@
       "url": "https://assets.stickpng.com/images/5c52bb11bb7e2a029589d293.png",
       "agentNames": [
         "flash"
-      ]
+      ],
+      "crop": {
+        "x": 77,
+        "y": 1,
+        "width": 961,
+        "height": 848
+      }
     },
     {
       "name": "gazelle",
@@ -72,7 +120,13 @@
       "url": "https://assets.stickpng.com/images/5c52bb34bb7e2a029589d297.png",
       "agentNames": [
         "gazelle"
-      ]
+      ],
+      "crop": {
+        "x": 481,
+        "y": 58,
+        "width": 357,
+        "height": 1196
+      }
     },
     {
       "name": "lionheart",
@@ -80,7 +134,13 @@
       "url": "https://assets.stickpng.com/images/5c52bb64bb7e2a029589d29c.png",
       "agentNames": [
         "lionheart"
-      ]
+      ],
+      "crop": {
+        "x": 16,
+        "y": 29,
+        "width": 675,
+        "height": 707
+      }
     },
     {
       "name": "mrbig",
@@ -88,7 +148,13 @@
       "url": "https://assets.stickpng.com/images/5c52bb6cbb7e2a029589d29d.png",
       "agentNames": [
         "mrbig"
-      ]
+      ],
+      "crop": {
+        "x": 75,
+        "y": 14,
+        "width": 560,
+        "height": 787
+      }
     },
     {
       "name": "otterton",
@@ -96,7 +162,13 @@
       "url": "https://assets.stickpng.com/images/5c52bb75bb7e2a029589d29e.png",
       "agentNames": [
         "otterton"
-      ]
+      ],
+      "crop": {
+        "x": 17,
+        "y": 13,
+        "width": 216,
+        "height": 371
+      }
     },
     {
       "name": "priscilla",
@@ -104,7 +176,13 @@
       "url": "https://assets.stickpng.com/images/5c52bb88bb7e2a029589d2a0.png",
       "agentNames": [
         "priscilla"
-      ]
+      ],
+      "crop": {
+        "x": 16,
+        "y": 30,
+        "width": 1523,
+        "height": 1387
+      }
     },
     {
       "name": "yax",
@@ -112,7 +190,13 @@
       "url": "https://assets.stickpng.com/images/5c52bb9bbb7e2a029589d2a1.png",
       "agentNames": [
         "yax"
-      ]
+      ],
+      "crop": {
+        "x": 9,
+        "y": 26,
+        "width": 498,
+        "height": 682
+      }
     },
     {
       "name": "zoologo",
@@ -120,7 +204,13 @@
       "url": "https://assets.stickpng.com/images/5c52bb5cbb7e2a029589d29b.png",
       "agentNames": [
         "zoologo"
-      ]
+      ],
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 2000,
+        "height": 604
+      }
     }
   ]
 }

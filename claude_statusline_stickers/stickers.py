@@ -36,6 +36,8 @@ def main(argv=None):
                              help="download + normalize each theme's sprite PNGs")
     p_fetch.add_argument("--force", action="store_true",
                          help="re-download even if the PNG already exists")
+    p_fetch.add_argument("--save-crop", action="store_true",
+                         help="re-download and record each sprite's art box in theme.json")
     sub.add_parser("build", parents=[themed],
                    help="pack themes into the glyph font under the work dir")
     p_install = sub.add_parser("install", parents=[themed],
@@ -46,7 +48,7 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
     if args.command == "fetch":
-        fetch.run(theme=args.theme, force=args.force)
+        fetch.run(theme=args.theme, force=args.force, save_crop=args.save_crop)
     elif args.command == "build":
         build.run(theme=args.theme)
     elif args.command == "install":

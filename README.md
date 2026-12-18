@@ -126,6 +126,11 @@ your home, and a relative path resolves from the directory you run `stickers` in
 Both go through the same 256² normalization. `fetch` skips sprites it already
 has; pass `--force` after you change the source image.
 
+`fetch` trims the transparent margin around the art. `stickers fetch --save-crop`
+also records that box as `crop` (`x`, `y`, `width`, `height`, in source pixels) in
+`theme.json`. A recorded box wins over detection, so you can adjust it by hand.
+Run `--save-crop` again when the source image changes.
+
 ## Tuning the sticker size
 
 The pixel ruler is calibrated for **Warp + Anonymous Pro 20, line-height 2.2**

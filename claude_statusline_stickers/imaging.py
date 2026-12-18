@@ -54,13 +54,15 @@ def trace_outline(img, w_units, h_units, y0, x0=0, alpha_threshold=128):
     return pen.glyph()
 
 
-def normalize(img, size):
-    """Contain-fit an image onto a transparent size×size RGBA canvas.
+def normalize(img, size, box=None):
+    """Trim an image to `box` (default: its visible art) and contain-fit it onto a
+    transparent size×size RGBA canvas.
 
     Keeps aspect ratio (no distortion), centring the art and padding with
     transparency, so every fetched sprite is a uniform size×size input.
     """
     img = img.convert("RGBA")
+    img = img.crop(box or img.getchannel("A").getbbox())
     if img.size == (size, size):
         return img
 

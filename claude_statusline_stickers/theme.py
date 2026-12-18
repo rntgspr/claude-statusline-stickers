@@ -1,8 +1,8 @@
 """Theme loading: a theme is a self-contained folder of sprites + font config.
 
 Each theme is themes/<name>/ — a theme.json (a permanent codepointSlot; the
-sprite list: name, cache key, one source — url or path —, optional agentNames;
-plus an optional emoji probe) and the sprite PNGs. theme.json ships in the package
+sprite list: name, cache key, one source — url or path —, optional crop box,
+optional agentNames; plus an optional emoji probe) and the sprite PNGs. theme.json ships in the package
 (read-only); the PNGs live in the work dir, fetched there. The active theme is
 chosen by STICKERS_THEME (default "pokemon"); building with no theme set builds
 every theme into one font. The font family name is fixed (config.FAMILY),
@@ -15,6 +15,8 @@ from typing import Optional
 
 from .config import BUILD_DIR, BUNDLED_THEMES, WORK_THEMES
 
+CROP_KEYS = ("x", "y", "width", "height")
+
 
 @dataclass(frozen=True)
 class Sprite:
@@ -25,6 +27,7 @@ class Sprite:
     key: str
     url: Optional[str] = None      # remote source; exclusive with path
     path: Optional[str] = None     # local source; exclusive with url
+    crop: Optional[tuple] = None   # (x, y, width, height) of the art in the source
     agent_names: tuple = ()        # workspace/agent names that map to this sprite
 
 
@@ -70,6 +73,7 @@ class Theme:
                 key=s["key"],
                 url=s.get("url"),
                 path=s.get("path"),
+                crop=tuple(s["crop"][k] for k in CROP_KEYS) if s.get("crop") else None,
                 agent_names=tuple(s.get("agentNames", [])),
             )
             for s in data["sprites"]
@@ -83,6 +87,16 @@ class Theme:
             emoji_probe=emoji_probe,
             codepoint_slot=data.get("codepointSlot"),
         )
+
+    @classmethod
+    def save_crops(cls, name, crops):
+        """Record each sprite's crop box, keyed by sprite key, in theme.json."""
+        path = cls._theme_json(name)
+        data = json.loads(path.read_text())
+        for s in data["sprites"]:
+            if s["key"] in crops:
+                s["crop"] = dict(zip(CROP_KEYS, crops[s["key"]]))
+        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
     @classmethod
     def discover(cls):

@@ -8,7 +8,13 @@
       "url": "https://assets.stickpng.com/images/61d183263a856e0004c6334a.png",
       "agentNames": [
         "red"
-      ]
+      ],
+      "crop": {
+        "x": 126,
+        "y": 139,
+        "width": 589,
+        "height": 758
+      }
     },
     {
       "name": "green",
@@ -16,7 +22,13 @@
       "url": "https://assets.stickpng.com/images/61d183753a856e0004c6334c.png",
       "agentNames": [
         "green"
-      ]
+      ],
+      "crop": {
+        "x": 126,
+        "y": 139,
+        "width": 590,
+        "height": 758
+      }
     },
     {
       "name": "cyan",
@@ -24,7 +36,13 @@
       "url": "https://assets.stickpng.com/images/61d183393a856e0004c6334b.png",
       "agentNames": [
         "cyan"
-      ]
+      ],
+      "crop": {
+        "x": 127,
+        "y": 127,
+        "width": 588,
+        "height": 771
+      }
     },
     {
       "name": "yellow",
@@ -32,7 +50,13 @@
       "url": "https://assets.stickpng.com/images/61d183173a856e0004c63349.png",
       "agentNames": [
         "yellow"
-      ]
+      ],
+      "crop": {
+        "x": 152,
+        "y": 176,
+        "width": 581,
+        "height": 725
+      }
     },
     {
       "name": "crew",
@@ -40,7 +64,13 @@
       "url": "https://assets.stickpng.com/images/61d186b53a856e0004c6334d.png",
       "agentNames": [
         "crew"
-      ]
+      ],
+      "crop": {
+        "x": 86,
+        "y": 35,
+        "width": 646,
+        "height": 939
+      }
     },
     {
       "name": "logo",
@@ -48,7 +78,13 @@
       "url": "https://assets.stickpng.com/images/61d182f93a856e0004c63348.png",
       "agentNames": [
         "logo"
-      ]
+      ],
+      "crop": {
+        "x": 60,
+        "y": 318,
+        "width": 1878,
+        "height": 487
+      }
     }
   ]
 }

@@ -8,7 +8,13 @@
       "url": "https://assets.stickpng.com/images/5845e687fb0b0755fa99d7ee.png",
       "agentNames": [
         "doge"
-      ]
+      ],
+      "crop": {
+        "x": 38,
+        "y": 199,
+        "width": 931,
+        "height": 676
+      }
     },
     {
       "name": "grumpycat",
@@ -16,7 +22,13 @@
       "url": "https://assets.stickpng.com/images/5845e10e7733c3558233c0ea.png",
       "agentNames": [
         "grumpycat"
-      ]
+      ],
+      "crop": {
+        "x": 216,
+        "y": 390,
+        "width": 1177,
+        "height": 1330
+      }
     },
     {
       "name": "harambe",
@@ -24,7 +36,13 @@
       "url": "https://assets.stickpng.com/images/584877837b758d6b0758d00d.png",
       "agentNames": [
         "harambe"
-      ]
+      ],
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 337
+      }
     },
     {
       "name": "badluck",
@@ -32,7 +50,13 @@
       "url": "https://assets.stickpng.com/images/58961fa0cba9841eabab60fb.png",
       "agentNames": [
         "badluck"
-      ]
+      ],
+      "crop": {
+        "x": 9,
+        "y": 10,
+        "width": 594,
+        "height": 538
+      }
     },
     {
       "name": "pepe",
@@ -40,7 +64,13 @@
       "url": "https://assets.stickpng.com/images/5845ed1bdda95a5696fa1a2a.png",
       "agentNames": [
         "pepe"
-      ]
+      ],
+      "crop": {
+        "x": 58,
+        "y": 45,
+        "width": 197,
+        "height": 184
+      }
     },
     {
       "name": "justdoit",
@@ -48,7 +78,13 @@
       "url": "https://assets.stickpng.com/images/58909b545236a4e0f6e2f975.png",
       "agentNames": [
         "justdoit"
-      ]
+      ],
+      "crop": {
+        "x": 87,
+        "y": 120,
+        "width": 618,
+        "height": 1180
+      }
     },
     {
       "name": "gaben",
@@ -56,7 +92,13 @@
       "url": "https://assets.stickpng.com/images/58f7684584b713aab61d0a07.png",
       "agentNames": [
         "gaben"
-      ]
+      ],
+      "crop": {
+        "x": 62,
+        "y": 80,
+        "width": 432,
+        "height": 486
+      }
     },
     {
       "name": "gabedog",
@@ -64,7 +106,13 @@
       "url": "https://assets.stickpng.com/images/588a4ccf528ea3cc60d3c4a5.png",
       "agentNames": [
         "gabedog"
-      ]
+      ],
+      "crop": {
+        "x": 115,
+        "y": 58,
+        "width": 930,
+        "height": 1103
+      }
     }
   ]
 }

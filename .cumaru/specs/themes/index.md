@@ -36,11 +36,15 @@ Every theme owns a **permanent `codepointSlot`**, which is what keeps its sprite
 
 - WHERE a sprite declares `path` THE SYSTEM SHALL expand a leading `~`, resolve a relative path from the command's working directory, and read that local image as its source.
 - WHEN fetching THE SYSTEM SHALL ingest each sprite, from either source, into the work dir (`$STICKERS_HOME/themes/<name>/<key>.png`), skipping files that already exist unless `--force` is given.
-- WHEN saving a fetched sprite THE SYSTEM SHALL normalize it, whatever its source, to `IMAGE_SIZE`×`IMAGE_SIZE` (256²) by contain-fit on a transparent canvas, preserving aspect ratio (no distortion).
+- WHEN saving a fetched sprite THE SYSTEM SHALL normalize it, whatever its source, to `IMAGE_SIZE`×`IMAGE_SIZE` (256²) by contain-fit on a transparent canvas, preserving aspect ratio (no distortion). It SHALL fit the art's box, not the source canvas, and centre the art.
+- WHERE a sprite declares `crop` (`x`, `y`, `width`, `height`, in source pixels) THE SYSTEM SHALL use that box; otherwise THE SYSTEM SHALL detect the alpha bounding box.
+- WHEN `--save-crop` is given THE SYSTEM SHALL read every source again and record each detected box in `theme.json`; a plain fetch SHALL NOT change `theme.json`.
+- IF a declared `crop` does not fit the source THEN THE SYSTEM SHALL fail, naming the theme and the sprite.
 - WHERE a sprite source rejects the default agent THE SYSTEM SHALL send a browser-like User-Agent.
 
 ## Decisions
 
+- 2026-12-18: Fetch trims the transparent margin before the contain-fit, so the 256² grid holds art instead of padding (`nick` went from 48×104 to 114×256). The box is recorded per sprite in `theme.json` so it can be reviewed and adjusted by hand. Trade-off: a source replaced at the same URL keeps its old box until `--save-crop` runs again.
 - 2026-12-18: A sprite source is explicit, `url` or `path` (plan `maintenance-familyguy-theme`). This replaced the implicit "no `url` means a user-supplied PNG" rule, so local art now gets the same normalization as remote art. Local-only themes, such as Family Guy, stay in an ignored work dir and are never bundled.
 - 2026-06-16: Image sources are per-sprite URLs in `theme.json`; the catalogue of known-good CDNs (PokéHOME, OpenMoji, StickPNG, flagcdn, api-sports, cryptocurrency-icons) lives in agent memory.
 - 2026-06-17: Each theme is a self-contained folder (`theme.json` + PNGs) — superseded the earlier split of `themes/<name>.json` + a separate `images/<name>/`.
@@ -48,7 +52,7 @@ Every theme owns a **permanent `codepointSlot`**, which is what keeps its sprite
 - 2026-06-16: Star Wars was dropped — OpenMoji emoji proxies didn't hold the theme; StickPNG (cartoon characters) is the better source for character themes.
 - 2026-06-17: `theme.json` bundled in the package (read-only); PNGs fetched into the work dir under `STICKERS_HOME`; selection env `COMICS_THEME` → `STICKERS_THEME`, with a `--theme` CLI flag (plan `maintenance-cli-and-brew`).
 - 2026-09-04: `theme.json` gained a required `codepointSlot` (plan `maintenance-stable-codepoint-layout`) — a theme's codepoints follow its identity, not its position in the build's theme list. Adding a theme no longer moves any other theme's sprites.
-- 2026-09-04: `zootopia` added from StickPNG (slot 8, 15 sprites) — one per character out of 27 images. Pose selection was driven by measured ink: `normalize()` contain-fits the padded source, so an image with wide transparent margins loses resolution, and the pick per character is the pose with the most ink surviving that. See `issues/normalize-does-not-trim-alpha/`.
+- 2026-09-04: `zootopia` added from StickPNG (slot 8, 15 sprites) — one per character out of 27 images. Pose selection was driven by measured ink: `normalize()` contain-fits the padded source, so an image with wide transparent margins loses resolution, and the pick per character is the pose with the most ink surviving that. Trimming at fetch (2026-12-18) removed that constraint.
 - 2026-09-04: `smurfs` added from StickPNG (slot 7, 16 sprites) — one sprite per character out of the 30 images the category carries. The rest are the same characters in other poses (5 Clumsy, 4 Brainy, 3 Papa) and two pair shots; they were skipped because a per-pose agent name carries no meaning as a directory name, which is the whole interface. First theme added after the slot layout landed: verified in a real build that all 105 pre-existing sprite glyphs kept their codepoints.
 - 2026-09-04: `powerrangers` (Megaforce, 8 sprites) and `cars` (11 sprites) added from StickPNG. Both had to work around the global `agentNames` namespace: `mega*` prefixes because Among Us already owns `red`/`green`/`yellow`, and `carslogo` because it owns `logo`. StickPNG labels were corrected against the source material — its "Phil Mcmissile" is Finn McMissile, and its "Police Car" is the Cars 2 British police car, not Sheriff.
 

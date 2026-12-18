@@ -12,7 +12,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0001_f00_s0.png",
       "agentNames": [
         "bulbasaur"
-      ]
+      ],
+      "crop": {
+        "x": 25,
+        "y": 39,
+        "width": 77,
+        "height": 87
+      }
     },
     {
       "name": "charmander",
@@ -20,7 +26,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0004_f00_s0.png",
       "agentNames": [
         "charmander"
-      ]
+      ],
+      "crop": {
+        "x": 25,
+        "y": 39,
+        "width": 78,
+        "height": 87
+      }
     },
     {
       "name": "blastoise",
@@ -28,7 +40,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0009_f00_s0.png",
       "agentNames": [
         "blastoise"
-      ]
+      ],
+      "crop": {
+        "x": 8,
+        "y": 14,
+        "width": 112,
+        "height": 112
+      }
     },
     {
       "name": "pikachu",
@@ -36,7 +54,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0025_f00_s0.png",
       "agentNames": [
         "pikachu"
-      ]
+      ],
+      "crop": {
+        "x": 24,
+        "y": 39,
+        "width": 80,
+        "height": 87
+      }
     },
     {
       "name": "vulpix",
@@ -44,7 +68,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0037_f00_s0.png",
       "agentNames": [
         "vulpix"
-      ]
+      ],
+      "crop": {
+        "x": 14,
+        "y": 31,
+        "width": 100,
+        "height": 95
+      }
     },
     {
       "name": "psyduck",
@@ -52,7 +82,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0054_f00_s0.png",
       "agentNames": [
         "psyduck"
-      ]
+      ],
+      "crop": {
+        "x": 18,
+        "y": 27,
+        "width": 92,
+        "height": 99
+      }
     },
     {
       "name": "tauros",
@@ -60,7 +96,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0128_f00_s0.png",
       "agentNames": [
         "tauros"
-      ]
+      ],
+      "crop": {
+        "x": 8,
+        "y": 14,
+        "width": 112,
+        "height": 112
+      }
     },
     {
       "name": "pokeball",
@@ -68,7 +110,13 @@
       "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png",
       "agentNames": [
         "pokeball"
-      ]
+      ],
+      "crop": {
+        "x": 6,
+        "y": 6,
+        "width": 18,
+        "height": 18
+      }
     },
     {
       "name": "charizard",
@@ -76,7 +124,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0006_f00_s0.png",
       "agentNames": [
         "charizard"
-      ]
+      ],
+      "crop": {
+        "x": 2,
+        "y": 11,
+        "width": 124,
+        "height": 115
+      }
     },
     {
       "name": "gyarados",
@@ -84,7 +138,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0130_f00_s0.png",
       "agentNames": [
         "gyarados"
-      ]
+      ],
+      "crop": {
+        "x": 4,
+        "y": 2,
+        "width": 120,
+        "height": 124
+      }
     },
     {
       "name": "eevee",
@@ -92,7 +152,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0133_f00_s0.png",
       "agentNames": [
         "eevee"
-      ]
+      ],
+      "crop": {
+        "x": 20,
+        "y": 42,
+        "width": 88,
+        "height": 84
+      }
     },
     {
       "name": "mewtwo",
@@ -100,7 +166,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0150_f00_s0.png",
       "agentNames": [
         "mewtwo"
-      ]
+      ],
+      "crop": {
+        "x": 12,
+        "y": 2,
+        "width": 104,
+        "height": 124
+      }
     },
     {
       "name": "mew",
@@ -108,7 +180,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0151_f00_s0.png",
       "agentNames": [
         "mew"
-      ]
+      ],
+      "crop": {
+        "x": 23,
+        "y": 20,
+        "width": 82,
+        "height": 88
+      }
     },
     {
       "name": "snorlax",
@@ -116,7 +194,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0143_f00_s0.png",
       "agentNames": [
         "snorlax"
-      ]
+      ],
+      "crop": {
+        "x": 2,
+        "y": 2,
+        "width": 124,
+        "height": 124
+      }
     },
     {
       "name": "gengar",
@@ -124,7 +208,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0094_f00_s0.png",
       "agentNames": [
         "gengar"
-      ]
+      ],
+      "crop": {
+        "x": 9,
+        "y": 14,
+        "width": 110,
+        "height": 112
+      }
     },
     {
       "name": "squirtle",
@@ -132,7 +222,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0007_f00_s0.png",
       "agentNames": [
         "squirtle"
-      ]
+      ],
+      "crop": {
+        "x": 25,
+        "y": 39,
+        "width": 78,
+        "height": 87
+      }
     },
     {
       "name": "meowth",
@@ -140,7 +236,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0052_f00_s0.png",
       "agentNames": [
         "meowth"
-      ]
+      ],
+      "crop": {
+        "x": 27,
+        "y": 39,
+        "width": 74,
+        "height": 87
+      }
     },
     {
       "name": "jigglypuff",
@@ -148,7 +250,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0039_f00_s0.png",
       "agentNames": [
         "jigglypuff"
-      ]
+      ],
+      "crop": {
+        "x": 21,
+        "y": 39,
+        "width": 86,
+        "height": 87
+      }
     },
     {
       "name": "magikarp",
@@ -156,7 +264,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0129_f00_s0.png",
       "agentNames": [
         "magikarp"
-      ]
+      ],
+      "crop": {
+        "x": 23,
+        "y": 14,
+        "width": 82,
+        "height": 100
+      }
     },
     {
       "name": "ditto",
@@ -164,7 +278,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0132_f00_s0.png",
       "agentNames": [
         "ditto"
-      ]
+      ],
+      "crop": {
+        "x": 20,
+        "y": 47,
+        "width": 88,
+        "height": 79
+      }
     },
     {
       "name": "dragonite",
@@ -172,7 +292,13 @@
       "url": "https://resource.pokemon-home.com/battledata/img/pokei128/icon0149_f00_s0.png",
       "agentNames": [
         "dragonite"
-      ]
+      ],
+      "crop": {
+        "x": 16,
+        "y": 2,
+        "width": 96,
+        "height": 124
+      }
     }
   ]
 }
