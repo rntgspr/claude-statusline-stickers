@@ -38,7 +38,7 @@ Codepoints are **anchored to theme identity**, not to build order. Each theme de
 
 ### Output
 
-- WHEN a build completes THE SYSTEM SHALL write the font, one `font_<theme>_<key>.txt` per sprite, and a `manifest.json` (agentNames → glyph/txt) under `$STICKERS_HOME/build/` (all themes → `build/all/`), without writing to `~/`.
+- WHEN a build completes THE SYSTEM SHALL write the font, one `font_<theme>_<key>.txt` and one trimmed `image_<theme>_<key>.png` per sprite, and a `manifest.json` (agentNames → glyph/txt) under `$STICKERS_HOME/build/` (all themes → `build/all/`), without writing to `~/`.
 - WHERE `STICKERS_VER` is set THE SYSTEM SHALL use it as the version baked into the family name and filename, making the build reproducible.
 
 ## Decisions

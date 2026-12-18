@@ -96,6 +96,107 @@ cols=${COLUMNS:-0}
 # Strip ANSI for visible-length measurement
 visible_len() { printf '%b' "$1" | sed $'s/\x1b\\[[0-9;]*m//g' | LC_ALL=en_US.UTF-8 wc -m | tr -d ' '; }
 
+# --- Rex layout: info rows on the left, the sprite as a real image on the right.
+# Rex shrinks an oversized glyph to one cell, so it gets kitty Unicode placeholders:
+# https://sw.kovidgoyal.net/kitty/graphics-protocol/#unicode-placeholders
+
+# Succeed when Rex hosts the session. A background session carries only REX_BLOCK.
+in_rex() {
+  [ "$TERM_PROGRAM" = "rex" ] || { [ -z "$TERM_PROGRAM" ] && [ -n "$REX_BLOCK" ]; }
+}
+
+# Print "<pid> <tty>" of every Claude client drawn in Rex. A background session
+# cannot tell which of them shows it, so each one receives the image.
+rex_clients() {
+  ps eww -axo pid=,tty=,command= | awk '
+    $2 ~ /^ttys/ && $3 ~ /claude$/ && index($0, "TERM_PROGRAM=rex") { print $1, "/dev/" $2 }'
+}
+
+# Send a PNG to a tty as a virtual placement of IMG_COLS by IMG_ROWS cells.
+send_image() {
+  local b64 chunk more out="" head="f=100,a=T,U=1,i=$IMG_ID,c=$IMG_COLS,r=$IMG_ROWS,q=2,"
+  b64=$(base64 < "$1" | tr -d '\n')
+
+  while [ -n "$b64" ]; do
+    chunk=${b64:0:4096}; b64=${b64:4096}
+    more=0; [ -n "$b64" ] && more=1
+    out+=$'\033_G'"${head}m=${more};${chunk}"$'\033\\'
+    head='q=2,'
+  done
+  printf '%s' "$out" > "$2"
+}
+
+# Print one row of image placeholders; the foreground colour carries the image id
+# and the two diacritics carry the row and the column.
+image_row() {
+  local d=($'\xCC\x85' $'\xCC\x8D' $'\xCC\x8E' $'\xCC\x90' $'\xCC\x92' $'\xCC\xBD' $'\xCC\xBE' $'\xCC\xBF' $'\xCD\x86' $'\xCD\x8A' $'\xCD\x8B' $'\xCD\x8C' $'\xCD\x90' $'\xCD\x91' $'\xCD\x92' $'\xCD\x97')
+  local c out=""
+  for (( c = 0; c < IMG_COLS; c++ )); do out+=$'\xF4\x8E\xBB\xAE'"${d[$1]}${d[$c]}"; done
+  printf '\033[38;5;%sm%s\033[0m' "$IMG_ID" "$out"
+}
+
+# Print a "<label> <bar> <n>%" row, or nothing when the percentage is missing.
+# Green below 50, yellow from 50, red from 80.
+usage_row() {
+  [ -n "$2" ] || return 0
+  local pct c=32
+  pct=$(LC_ALL=C printf '%.0f' "$2")
+  if   [ "$pct" -ge 80 ]; then c=31
+  elif [ "$pct" -ge 50 ]; then c=33
+  fi
+  printf '%s' "\033[1;${c}m$1 $(bar "$pct" 10)\033[${c}m ${pct}%\033[0m"
+}
+
+if [ -n "$sprite" ] && in_rex; then
+  key=${txt#font_}; key=${key%.txt}
+  png="$CACHE/image_$key.png"
+
+  if [ -s "$png" ]; then
+    # Size the box from the trimmed art (PNG header bytes 16-23), at 16 px per
+    # column; a Rex cell is about 2.4 times as tall as it is wide.
+    read -r _ _ w1 w0 _ _ h1 h0 < <(od -An -tu1 -j16 -N8 "$png")
+    IMG_COLS=$(( (w1 * 256 + w0 + 15) / 16 ))
+    IMG_ROWS=$(( ((h1 * 256 + h0) * 10 + 383) / 384 ))
+
+    # One id per sprite, so sessions that share a terminal never swap images.
+    IMG_ID=$(jq -r --arg t "$txt" '[.agents[].txt] | unique | index($t) + 1' "$MANIFEST")
+
+    # Send again after 10 minutes, so a terminal reset does not lose the image.
+    while read -r pid tty; do
+      mark="${TMPDIR:-/tmp}/stickers-kitty-$pid-$key-$IMG_ID-${IMG_COLS}x${IMG_ROWS}"
+      [ "$mark" -nt "$png" ] && [ -n "$(find "$mark" -mmin -10)" ] && continue
+      send_image "$png" "$tty" && : > "$mark"
+    done < <(rex_clients)
+
+    week=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty' 2>/dev/null)
+    head="\033[37m${dir}\033[0m${git_branch:+  \033[34m$git_branch\033[0m}"
+    rows=()
+
+    # The image starts beside the directory; a long path keeps its own line.
+    if [ $(( cols - $(visible_len "$head") - IMG_COLS - 4 )) -ge 2 ]; then
+      rows+=("$head")
+    else
+      printf '%b\n' "$head"
+    fi
+
+    for row in "$(usage_row ctx "$ctx_pct")" "$(usage_row wek "$week")" \
+      "${ctx_in:+${ctx_max:+\033[90m$(fmt_k "${ctx_in:-0}")/$(fmt_k "${ctx_max:-0}")\033[0m}}" \
+      "${model:+\033[36m$model\033[0m}"; do
+      [ -n "$row" ] && rows+=("$row")
+    done
+
+    for (( r = 0; r < IMG_ROWS || r < ${#rows[@]}; r++ )); do
+      # A blank braille cell opens empty rows: plain leading spaces get trimmed.
+      left=${rows[$r]:-⠀}
+      pad=$(( cols - $(visible_len "$left") - IMG_COLS - 4 ))
+      [ "$pad" -lt 2 ] && pad=2
+      [ "$r" -gt 0 ] && printf '\n'
+      printf '%b%*s%s' "$left" "$pad" "" "$([ "$r" -lt "$IMG_ROWS" ] && image_row "$r")"
+    done
+    exit 0
+  fi
+fi
+
 # --- Line 1 LEFT: directory (white) + branch (blue) --------------------------
 left="\033[37m${dir}\033[0m"
 [ -n "$git_branch" ] && left="$left  \033[34m${git_branch}\033[0m"
@@ -105,12 +206,7 @@ right=""
 [ -n "$model" ] && right="\033[36m${model}\033[0m"
 
 if [ -n "$ctx_pct" ]; then
-  # green < 50, yellow 50–79, red >= 80
-  if   [ "$ctx_pct" -ge 80 ]; then c=31
-  elif [ "$ctx_pct" -ge 50 ]; then c=33
-  else c=32
-  fi
-  seg="\033[1;${c}mctx $(bar "$ctx_pct" 10)\033[${c}m ${ctx_pct}%\033[0m"
+  seg=$(usage_row ctx "$ctx_pct")
   if [ -n "$ctx_in" ] && [ "$ctx_in" -gt 0 ] && [ -n "$ctx_max" ] && [ "$ctx_max" -gt 0 ]; then
     seg="$seg \033[90m$(fmt_k "$ctx_in")/$(fmt_k "$ctx_max")\033[0m"
   fi

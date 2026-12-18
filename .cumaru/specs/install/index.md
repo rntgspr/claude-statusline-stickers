@@ -18,7 +18,7 @@ By default the build combines **every theme into one font** (`build/all/`), so a
 ## Requirements (EARS)
 
 - WHEN install runs without a theme THE SYSTEM SHALL install `build/all/`; WHEN `--theme`/`STICKERS_THEME` is set, the matching `build/<name>/`.
-- WHEN installing THE SYSTEM SHALL copy the font to `~/Library/Fonts`, the cache files (`font_*.txt`, `manifest.json`, probes) to `~/.claude/claude-statusline-stickers`, and the statusline script to `~/.claude/stickers-command.sh`.
+- WHEN installing THE SYSTEM SHALL copy the font to `~/Library/Fonts`, the cache files (`font_*.txt`, `image_*.png`, `manifest.json`, probes) to `~/.claude/claude-statusline-stickers`, and the statusline script to `~/.claude/stickers-command.sh`.
 - WHEN installing THE SYSTEM SHALL point `~/.claude/settings.json`'s `statusLine.command` at the installed script — backing the file up, preserving every other key, and printing the line instead if it is not valid JSON; `--no-settings` skips this.
 - WHEN installing THE SYSTEM SHALL purge prior `ClaudeStatusLineStickers*` fonts and prior build outputs from the cache first.
 - IF nothing has been built for the requested target THE SYSTEM SHALL abort with an error.

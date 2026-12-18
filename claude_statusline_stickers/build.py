@@ -81,7 +81,7 @@ def check_slots(themes, font):
 
 
 def build(themes, out_fonts, out_cache):
-    """Build the given themes into one font + per-sprite txt + a manifest."""
+    """Build the given themes into one font + per-sprite txt and image + a manifest."""
     font = TTFont(SKELETON_DIR / SKELETON)
     metrics = CellMetrics.from_font(font)
     canvas = FontCanvas(font, metrics)
@@ -108,6 +108,11 @@ def build(themes, out_fonts, out_cache):
             icon = renderers.render_icon(canvas, layout, i, gname, image)
             if theme.emoji_probe and theme.emoji_probe[1] == sprite.name:
                 canvas.map_cp(theme.emoji_probe[0], icon)
+
+            # Rex draws this file instead of the glyph; see stickers-command.sh.
+            image.crop(image.getchannel("A").getbbox()).save(
+                out_cache / f"image_{theme.name}_{sprite.key}.png"
+            )
 
             lines = renderers.render_sprite_full(canvas, layout, i, gname, image)
             txt = f"font_{theme.name}_{sprite.key}.txt"

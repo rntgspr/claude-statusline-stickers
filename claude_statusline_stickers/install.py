@@ -4,8 +4,8 @@
 build.py writes under BUILD_DIR (build/all/ for the combined all-themes font,
 build/<theme>/ for a single theme); this copies it live: the font to
 ~/Library/Fonts (purging prior ClaudeStatusLineStickers* builds), the statusline
-files (font_*.txt, manifest.json, probes) to ~/.claude/claude-statusline-stickers
-(cleared first), and the statusline script to ~/.claude/stickers-command.sh —
+files (font_*.txt, image_*.png, manifest.json, probes) to
+~/.claude/claude-statusline-stickers (cleared first), and the statusline script to ~/.claude/stickers-command.sh —
 then points Claude Code's settings.json at that script. Orchestrated by the
 `stickers install` CLI subcommand.
 """
@@ -25,7 +25,7 @@ from .config import (
 from .theme import Theme
 
 # Build outputs to clear from the live cache before copying the new ones.
-CACHE_GLOBS = ("font_*.txt", "manifest.json", "probe.txt", "probe_gray.png")
+CACHE_GLOBS = ("font_*.txt", "image_*.png", "manifest.json", "probe.txt", "probe_gray.png")
 
 
 def _link_statusline():

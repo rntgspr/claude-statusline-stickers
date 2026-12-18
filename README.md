@@ -36,6 +36,14 @@ no reinstall.
 
 ![Screenshot](./assets/warp.png)
 
+### Rex
+
+Rex shrinks an oversized glyph to one cell, so the script draws a real image there.
+It sends the sprite to the terminal with the kitty graphics protocol and prints
+[Unicode placeholders](https://sw.kovidgoyal.net/kitty/graphics-protocol/#unicode-placeholders),
+which are plain text and pass the escape filter. The script detects Rex by itself.
+Every other terminal keeps the font glyph.
+
 ## Ligatures
 
 ### iterm2
@@ -46,7 +54,7 @@ no reinstall.
 
 ## Requirements
 
-- **macOS** (sbix colour glyphs via CoreText) with **Warp** or iTerm2
+- **macOS** (sbix colour glyphs via CoreText) with **Warp**, iTerm2, or Rex
 - **Python 3.10+** — the `stickers` CLI; deps `fonttools` + `pillow` install with it
 - `jq` (used by the statusline script)
 - terminal with **ligatures ON**
