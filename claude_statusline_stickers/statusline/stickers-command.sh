@@ -39,6 +39,23 @@ fmt_k() {
   fi
 }
 
+# Draw a <width>-column progress bar for an integer percentage with full braille
+# cells, rounded to the nearest cell; the empty part is the same cell, dimmed.
+# No partial cell: its unlit dots cannot be dimmed and would leave a visible gap.
+bar() {
+  local pct=$1 width=$2
+  [ "$pct" -gt 100 ] && pct=100
+  [ "$pct" -lt 0 ] && pct=0
+  local full=$(( (pct * width + 50) / 100 ))
+  local out="" i
+
+  for (( i = 0; i < full; i++ )); do out+="⣿"; done
+
+  out+="\033[90m"
+  for (( i = full; i < width; i++ )); do out+="⣿"; done
+  printf '%s\033[39m' "$out"
+}
+
 # hideStickers toggle — first settings file that defines it wins (local > project > global)
 hide=false
 for f in "$proj/.claude/settings.local.json" "$proj/.claude/settings.json" "$HOME/.claude/settings.json"; do
@@ -77,7 +94,7 @@ cols=${COLUMNS:-0}
 [ "$cols" -le 0 ] && cols=$(tput cols 2>/dev/null || echo 80)
 
 # Strip ANSI for visible-length measurement
-visible_len() { printf '%b' "$1" | sed $'s/\x1b\\[[0-9;]*m//g' | awk '{print length}'; }
+visible_len() { printf '%b' "$1" | sed $'s/\x1b\\[[0-9;]*m//g' | LC_ALL=en_US.UTF-8 wc -m | tr -d ' '; }
 
 # --- Line 1 LEFT: directory (white) + branch (blue) --------------------------
 left="\033[37m${dir}\033[0m"
@@ -93,7 +110,7 @@ if [ -n "$ctx_pct" ]; then
   elif [ "$ctx_pct" -ge 50 ]; then c=33
   else c=32
   fi
-  seg="\033[${c}mctx ${ctx_pct}%\033[0m"
+  seg="\033[1;${c}mctx $(bar "$ctx_pct" 10)\033[${c}m ${ctx_pct}%\033[0m"
   if [ -n "$ctx_in" ] && [ "$ctx_in" -gt 0 ] && [ -n "$ctx_max" ] && [ "$ctx_max" -gt 0 ]; then
     seg="$seg \033[90m$(fmt_k "$ctx_in")/$(fmt_k "$ctx_max")\033[0m"
   fi
@@ -106,7 +123,9 @@ fi
 if [ -n "$right" ]; then
   lvis=$(visible_len "$left")
   rvis=$(visible_len "$right")
-  pad=$(( cols - lvis - rvis ))
+  # Claude Code indents the statusline and truncates with "…" near the edge;
+  # keep a few columns free so the right block is never cut.
+  pad=$(( cols - lvis - rvis - 4 ))
   if [ "$pad" -ge 2 ]; then
     printf '%b%*s%b' "$left" "$pad" "" "$right"
   else
