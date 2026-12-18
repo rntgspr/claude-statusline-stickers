@@ -1,14 +1,14 @@
 ---
 human_revised: false
 plan: maintenance-familyguy-theme
-status: draft
-date: 2026-09-04
-summary: Propose the themes-spec delta for exclusive URL-or-path sources and local path-backed fetch behavior.
+status: final
+date: 2026-12-18
+summary: Final themes-spec delta for exclusive URL-or-path sources and local path-backed fetch behavior.
 ---
 
 # Delta draft — maintenance-familyguy-theme
 
-Proposed changes to `specs/` resulting from this plan. **The Lead validates and finalizes** as `archive/maintenance-familyguy-theme/delta.md` during the archive flow. No spec files were edited by Dev during this closeout.
+Final changes to `specs/` from this plan, absorbed directly. The T2 code, T4 README text, and T5 spec edits were never committed. They were reimplemented and verified on 2026-12-18 before absorption.
 
 ## specs/themes/index.md
 
