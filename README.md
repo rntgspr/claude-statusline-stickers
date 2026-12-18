@@ -15,8 +15,8 @@ automatically. A glyph is text, so it passes the filter.
 ## How it works
 
 ```
-themes/<name>/theme.json   bundled sprite list (name, key, url, agentNames) + optional emoji probe
-        │  stickers fetch   ── downloads each sprite from its URL → work dir (256²)
+themes/<name>/theme.json   bundled sprite list (name, key, url or path, agentNames) + optional emoji probe
+        │  stickers fetch   ── reads each sprite from its URL or local path → work dir (256²)
         ▼
      stickers build         ── packs EVERY theme into ONE font, each at its own PUA range
         │                      → <work>/build/all/  (.ttf + font_<theme>_<key>.txt + manifest.json)
@@ -120,8 +120,11 @@ under `agentic-workspace`) shows no sticker. The full list is at the bottom:
 2. `stickers fetch --theme <name>` (or `stickers fetch` for all).
 3. `stickers build && stickers install`.
 
-A sprite with **no `url`** is "bring your own": drop `<key>.png` in that theme's
-work folder yourself and the build uses it as-is.
+Each sprite declares **exactly one source**: `url` for a remote image or `path`
+for a local one, e.g. `"path": "~/Pictures/hero.png"`. A leading `~` expands to
+your home, and a relative path resolves from the directory you run `stickers` in.
+Both go through the same 256² normalization. `fetch` skips sprites it already
+has; pass `--force` after you change the source image.
 
 ## Tuning the sticker size
 

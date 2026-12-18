@@ -1,8 +1,8 @@
 """Theme loading: a theme is a self-contained folder of sprites + font config.
 
 Each theme is themes/<name>/ — a theme.json (a permanent codepointSlot; the
-sprite list: name, cache key, optional source URL, optional agentNames; plus an
-optional emoji probe) and the sprite PNGs. theme.json ships in the package
+sprite list: name, cache key, one source — url or path —, optional agentNames;
+plus an optional emoji probe) and the sprite PNGs. theme.json ships in the package
 (read-only); the PNGs live in the work dir, fetched there. The active theme is
 chosen by STICKERS_THEME (default "pokemon"); building with no theme set builds
 every theme into one font. The font family name is fixed (config.FAMILY),
@@ -18,12 +18,13 @@ from .config import BUILD_DIR, BUNDLED_THEMES, WORK_THEMES
 
 @dataclass(frozen=True)
 class Sprite:
-    """One sprite: display name, cache key, optional source URL, and the agent
-    names that should display it in the statusline."""
+    """One sprite: display name, cache key, its single source (url or path), and
+    the agent names that should display it in the statusline."""
 
     name: str
     key: str
-    url: Optional[str] = None      # None → user-supplied local PNG (no fetch)
+    url: Optional[str] = None      # remote source; exclusive with path
+    path: Optional[str] = None     # local source; exclusive with url
     agent_names: tuple = ()        # workspace/agent names that map to this sprite
 
 
@@ -55,11 +56,20 @@ class Theme:
         name = name or os.environ.get("STICKERS_THEME") or "pokemon"
         data = json.loads(cls._theme_json(name).read_text())
 
+        for s in data["sprites"]:
+            if bool(s.get("url")) == bool(s.get("path")):
+                raise ValueError(
+                    f"theme {data['name']!r}, sprite {s['name']!r}: "
+                    f"declare exactly one of url or path "
+                    f"(url={s.get('url')!r}, path={s.get('path')!r})"
+                )
+
         sprites = tuple(
             Sprite(
                 name=s["name"],
                 key=s["key"],
                 url=s.get("url"),
+                path=s.get("path"),
                 agent_names=tuple(s.get("agentNames", [])),
             )
             for s in data["sprites"]
