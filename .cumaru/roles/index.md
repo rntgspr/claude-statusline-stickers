@@ -13,7 +13,6 @@ _No custom roles yet._
 
 
 
-
 # Roles
 
 Agent role definitions. Each role describes responsibilities, restrictions, and the workflow expected of an LLM acting in that capacity.

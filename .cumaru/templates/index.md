@@ -12,7 +12,6 @@ _No custom templates yet._
 <!-- /cumaru:templates -->
 
 
-
 # Templates
 
 Templates for the various entity types in `.cumaru/`. Copy the relevant file when creating a new entity, then fill in the placeholders.

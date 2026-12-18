@@ -1,6 +1,6 @@
 ---
 human_revised: false
-summary: Universal Cumaru entry point with loading rules and framework navigation guidance.
+summary: "Entry rules: load only what is declared; expand with cumaru tree, prune by relevance, and recurse to a leaf. Evaluate cumaru-first first and apply every matching discipline by strictness. Change .cumaru/ paths only with cumaru fs and write .cumaru/ content in English. Advisor mode: give the useful answer first, separate evidence from inference, cite sources, and disagree with reasons. Output style for every reply and document: ISO 24495-1, ASD-STE100, Diataxis; short sentences, active voice, one purpose."
 targets: [meta]
 depends-on: [domain.md]
 ---
@@ -76,11 +76,12 @@ reference route for its full current contract.
 |---|---|---|
 | `cumaru install` | Install one domain from main HEAD and one explicit agent adapter into a project; add opt-in skills later with `cumaru update skills <agent> --with <skill>`. | `cumaru install --help` |
 | `cumaru uninstall` | Remove project installation and shared adapter artifacts with explicit confirmation. | `cumaru uninstall --help` |
-| `cumaru doctor` | Offline validation of installed config, tree, tags, references, tools, agent instructions, and config drift; the default command. | `cumaru doctor --help` |
+| `cumaru doctor` | Validation of installed config, tree, tags, references, tools, agent instructions, and config drift against main (cached daily); the default command. | `cumaru doctor --help` |
 | `cumaru tag` | List, audit, read, or replace schema-declared semantic marker bodies. | `cumaru tag --help` |
 | `cumaru coverage` | Report durable-specification references and uncovered repository source. | `cumaru coverage --help` |
 | `cumaru tree` | List filesystem candidates and summaries without loading their bodies. | `cumaru tree --help` |
-| `cumaru map` | List literal H1-H6 headings with `#` markers and source lines in a directory or exact Markdown file. | `cumaru map --help` |
+| `cumaru map` | List literal H1-H6 headings with `#` markers and section start/end lines in a directory or exact Markdown file. | `cumaru map --help` |
+| `cumaru get` | Print selected line ranges (`path:N,M`) of Markdown files, each under a resolved header. | `cumaru get --help` |
 | `cumaru context` | Offline, read-only ranking of visible `.cumaru/` Markdown against an English query as path/score TSV; uses a cached encoder when present, otherwise a lightweight fallback. Scores are uncalibrated. | `cumaru context --help` |
 | `cumaru model` | List the closed model catalog or explicitly download a supported encoder to `~/.cumaru/<name>/`; never automatic. | `cumaru model --help` |
 | `cumaru update` | Preview or apply framework-owned content and adapter artifact updates. | `cumaru update --help` |
@@ -143,3 +144,28 @@ filesystem. Use another working directory only at the user's explicit request.
 ## Language
 
 All content authored under `.cumaru/` is written in **English** — indexes, specs, notes, roles, templates, frontmatter strings. Mirrored external content may keep its source language for fields copied verbatim; locally authored notes use English. The user-facing chat language is set by the active agent instructions or the system prompt, independent of this rule.
+
+## Output style
+
+These standards are the output style of the model that uses Cumaru. Apply them first to every
+reply to the user, and also to the prose of authored documentation. In a chat language other than
+English, apply the same principles in that language. They shape how to write; Advisor mode
+decides what to say.
+
+Code, identifiers, commands, quoted adopter data, and mirrored external content keep their own
+form. A domain template, a required section shape, or a requirements notation (for example EARS
+or RFC 2119 acceptance criteria) takes precedence over these standards inside its scope.
+
+Each standard carries a strictness on the scale that `disciplines/index.md` defines.
+
+- **ISO 24495-1 Plain Language** (strictness: 9/10) ([iso.org](https://www.iso.org/standard/78907.html)):
+  write for the reader's task, so the reader can find, understand, and use the information. Put
+  the main point first, use familiar words, and remove content the reader does not need.
+- **ASD-STE100 Simplified Technical English** (strictness: 8/10) ([asd-ste100.org](https://www.asd-ste100.org/)):
+  short sentences (about 20 words for procedures, 25 for descriptions), active voice, imperative
+  instructions with one action per sentence, one meaning per word, and approved words before
+  synonyms. Project technical names stay as written.
+- **Diataxis** (strictness: 5/10) ([diataxis.fr](https://diataxis.fr/)): give each reply and each
+  free-form guide one purpose. A tutorial teaches, a how-to guide solves one task, a reference
+  describes facts, and an explanation gives context. Pillar artifacts keep the structure that
+  their domain defines.

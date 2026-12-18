@@ -49,3 +49,8 @@ meta:
   coverage:
     source:
       - "claude_statusline_stickers/**"
+  context:
+    framework: [domain.md, index.md, disciplines, roles, templates]
+    adopter: [intake, plans, specs, exploring, issues]
+    source: []
+  doctor: {after: {warm: false}}
